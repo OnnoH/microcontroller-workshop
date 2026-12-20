@@ -13,7 +13,7 @@ services:
     tty: true
 
   influxdb:
-    image: influxdb:2.7
+    image: influxdb:2.10
     container_name: influxdb
     ports:
       - "8086:8086"

@@ -22,7 +22,7 @@ jobs:
     name: AC-1..AC-4 · acceptance tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.15'
@@ -35,7 +35,7 @@ jobs:
     outputs:
       boxes: ${{ steps.list.outputs.boxes }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: list
         run: echo "boxes=$(.github/scripts/list-boxes.sh)" >> "$GITHUB_OUTPUT"
 
@@ -48,7 +48,7 @@ jobs:
       matrix:
         box: ${{ fromJSON(needs.discover-boxes.outputs.boxes) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.15'
@@ -69,7 +69,7 @@ jobs:
     name: AC-2 · build Containers/Dockerfile.mkdocs
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: docker build
         run: |
           docker build \
@@ -81,7 +81,7 @@ jobs:
     name: AC-3 · gitleaks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - run: .github/scripts/gitleaks.sh
@@ -90,7 +90,7 @@ jobs:
     name: AC-4 · PlatformIO library inventory
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.15'
